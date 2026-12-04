@@ -401,7 +401,11 @@ export const ModelName = {
   Post: 'Post',
   Service: 'Service',
   ContactSubmission: 'ContactSubmission',
-  Event: 'Event'
+  Event: 'Event',
+  InvestmentApplication: 'InvestmentApplication',
+  ReferenceCounter: 'ReferenceCounter',
+  Donation: 'Donation',
+  PartnershipEnquiry: 'PartnershipEnquiry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post" | "service" | "contactSubmission" | "event"
+    modelProps: "user" | "post" | "service" | "contactSubmission" | "event" | "investmentApplication" | "referenceCounter" | "donation" | "partnershipEnquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +795,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InvestmentApplication: {
+      payload: Prisma.$InvestmentApplicationPayload<ExtArgs>
+      fields: Prisma.InvestmentApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvestmentApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvestmentApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.InvestmentApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvestmentApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.InvestmentApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.InvestmentApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.InvestmentApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvestmentApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.InvestmentApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        update: {
+          args: Prisma.InvestmentApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvestmentApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvestmentApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvestmentApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvestmentApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.InvestmentApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvestmentApplication>
+        }
+        groupBy: {
+          args: Prisma.InvestmentApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvestmentApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvestmentApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvestmentApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReferenceCounter: {
+      payload: Prisma.$ReferenceCounterPayload<ExtArgs>
+      fields: Prisma.ReferenceCounterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReferenceCounterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReferenceCounterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        findFirst: {
+          args: Prisma.ReferenceCounterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReferenceCounterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        findMany: {
+          args: Prisma.ReferenceCounterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>[]
+        }
+        create: {
+          args: Prisma.ReferenceCounterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        createMany: {
+          args: Prisma.ReferenceCounterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReferenceCounterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>[]
+        }
+        delete: {
+          args: Prisma.ReferenceCounterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        update: {
+          args: Prisma.ReferenceCounterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReferenceCounterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReferenceCounterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReferenceCounterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReferenceCounterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReferenceCounterPayload>
+        }
+        aggregate: {
+          args: Prisma.ReferenceCounterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReferenceCounter>
+        }
+        groupBy: {
+          args: Prisma.ReferenceCounterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReferenceCounterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReferenceCounterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReferenceCounterCountAggregateOutputType> | number
+        }
+      }
+    }
+    Donation: {
+      payload: Prisma.$DonationPayload<ExtArgs>
+      fields: Prisma.DonationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DonationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DonationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        findFirst: {
+          args: Prisma.DonationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DonationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        findMany: {
+          args: Prisma.DonationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>[]
+        }
+        create: {
+          args: Prisma.DonationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        createMany: {
+          args: Prisma.DonationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DonationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>[]
+        }
+        delete: {
+          args: Prisma.DonationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        update: {
+          args: Prisma.DonationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        deleteMany: {
+          args: Prisma.DonationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DonationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DonationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>[]
+        }
+        upsert: {
+          args: Prisma.DonationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DonationPayload>
+        }
+        aggregate: {
+          args: Prisma.DonationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDonation>
+        }
+        groupBy: {
+          args: Prisma.DonationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DonationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DonationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DonationCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnershipEnquiry: {
+      payload: Prisma.$PartnershipEnquiryPayload<ExtArgs>
+      fields: Prisma.PartnershipEnquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnershipEnquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnershipEnquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnershipEnquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnershipEnquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        findMany: {
+          args: Prisma.PartnershipEnquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>[]
+        }
+        create: {
+          args: Prisma.PartnershipEnquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        createMany: {
+          args: Prisma.PartnershipEnquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnershipEnquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnershipEnquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        update: {
+          args: Prisma.PartnershipEnquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnershipEnquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnershipEnquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnershipEnquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnershipEnquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnershipEnquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnershipEnquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnershipEnquiry>
+        }
+        groupBy: {
+          args: Prisma.PartnershipEnquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnershipEnquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnershipEnquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnershipEnquiryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -835,6 +1135,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   name: 'name',
+  role: 'role',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -918,6 +1219,122 @@ export const EventScalarFieldEnum = {
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
+export const InvestmentApplicationScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  fullName: 'fullName',
+  dateOfBirth: 'dateOfBirth',
+  address: 'address',
+  phone: 'phone',
+  email: 'email',
+  occupation: 'occupation',
+  nationality: 'nationality',
+  stateOfResidence: 'stateOfResidence',
+  identificationType: 'identificationType',
+  amount: 'amount',
+  amountInWords: 'amountInWords',
+  returnFrequency: 'returnFrequency',
+  durationMonths: 'durationMonths',
+  withdrawalAcknowledged: 'withdrawalAcknowledged',
+  purposes: 'purposes',
+  purposeOther: 'purposeOther',
+  fundSources: 'fundSources',
+  fundSourceOther: 'fundSourceOther',
+  fundsLawfulConfirmed: 'fundsLawfulConfirmed',
+  paymentMethod: 'paymentMethod',
+  paymentMethodOther: 'paymentMethodOther',
+  investorCategory: 'investorCategory',
+  investorCategoryOther: 'investorCategoryOther',
+  registeredName: 'registeredName',
+  rcNumber: 'rcNumber',
+  authorizedRepresentative: 'authorizedRepresentative',
+  representativePosition: 'representativePosition',
+  signatureName: 'signatureName',
+  declaredAt: 'declaredAt',
+  status: 'status',
+  amountApproved: 'amountApproved',
+  approvedPlan: 'approvedPlan',
+  approvedTermMonths: 'approvedTermMonths',
+  approvedReturnRate: 'approvedReturnRate',
+  kycCompleted: 'kycCompleted',
+  agreementExecuted: 'agreementExecuted',
+  paymentConfirmed: 'paymentConfirmed',
+  adminNotes: 'adminNotes',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvestmentApplicationScalarFieldEnum = (typeof InvestmentApplicationScalarFieldEnum)[keyof typeof InvestmentApplicationScalarFieldEnum]
+
+
+export const ReferenceCounterScalarFieldEnum = {
+  key: 'key',
+  value: 'value'
+} as const
+
+export type ReferenceCounterScalarFieldEnum = (typeof ReferenceCounterScalarFieldEnum)[keyof typeof ReferenceCounterScalarFieldEnum]
+
+
+export const DonationScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  donorName: 'donorName',
+  email: 'email',
+  phone: 'phone',
+  amount: 'amount',
+  purpose: 'purpose',
+  purposeOther: 'purposeOther',
+  candidateCount: 'candidateCount',
+  senderAccountName: 'senderAccountName',
+  transferDate: 'transferDate',
+  message: 'message',
+  showOnDonorWall: 'showOnDonorWall',
+  paymentReference: 'paymentReference',
+  paystackTransactionId: 'paystackTransactionId',
+  paymentChannel: 'paymentChannel',
+  paidAt: 'paidAt',
+  status: 'status',
+  amountReceived: 'amountReceived',
+  adminNotes: 'adminNotes',
+  verifiedById: 'verifiedById',
+  verifiedAt: 'verifiedAt',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DonationScalarFieldEnum = (typeof DonationScalarFieldEnum)[keyof typeof DonationScalarFieldEnum]
+
+
+export const PartnershipEnquiryScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  organisationName: 'organisationName',
+  organisationType: 'organisationType',
+  organisationTypeOther: 'organisationTypeOther',
+  contactPerson: 'contactPerson',
+  contactRole: 'contactRole',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
+  supportTypes: 'supportTypes',
+  supportTypeOther: 'supportTypeOther',
+  studentsToTrain: 'studentsToTrain',
+  trainingFocus: 'trainingFocus',
+  message: 'message',
+  status: 'status',
+  adminNotes: 'adminNotes',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnershipEnquiryScalarFieldEnum = (typeof PartnershipEnquiryScalarFieldEnum)[keyof typeof PartnershipEnquiryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -975,6 +1392,20 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Role'
+ */
+export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
+    
+
+
+/**
+ * Reference to a field of type 'Role[]'
+ */
+export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
     
 
 
@@ -1066,6 +1497,202 @@ export type EnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'EventStatus[]'
  */
 export type ListEnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'IdentificationType'
+ */
+export type EnumIdentificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IdentificationType'>
+    
+
+
+/**
+ * Reference to a field of type 'IdentificationType[]'
+ */
+export type ListEnumIdentificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IdentificationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReturnFrequency'
+ */
+export type EnumReturnFrequencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReturnFrequency'>
+    
+
+
+/**
+ * Reference to a field of type 'ReturnFrequency[]'
+ */
+export type ListEnumReturnFrequencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReturnFrequency[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestmentPurpose[]'
+ */
+export type ListEnumInvestmentPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestmentPurpose[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestmentPurpose'
+ */
+export type EnumInvestmentPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestmentPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'FundSource[]'
+ */
+export type ListEnumFundSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FundSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FundSource'
+ */
+export type EnumFundSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FundSource'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMethod'
+ */
+export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentMethod[]'
+ */
+export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestorCategory'
+ */
+export type EnumInvestorCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestorCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestorCategory[]'
+ */
+export type ListEnumInvestorCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestorCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestmentStatus'
+ */
+export type EnumInvestmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestmentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InvestmentStatus[]'
+ */
+export type ListEnumInvestmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestmentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DonationPurpose'
+ */
+export type EnumDonationPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DonationPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'DonationPurpose[]'
+ */
+export type ListEnumDonationPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DonationPurpose[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DonationStatus'
+ */
+export type EnumDonationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DonationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DonationStatus[]'
+ */
+export type ListEnumDonationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DonationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerOrganisationType'
+ */
+export type EnumPartnerOrganisationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerOrganisationType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerOrganisationType[]'
+ */
+export type ListEnumPartnerOrganisationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerOrganisationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnershipSupportType[]'
+ */
+export type ListEnumPartnershipSupportTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnershipSupportType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnershipSupportType'
+ */
+export type EnumPartnershipSupportTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnershipSupportType'>
+    
+
+
+/**
+ * Reference to a field of type 'TrainingFocus[]'
+ */
+export type ListEnumTrainingFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrainingFocus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TrainingFocus'
+ */
+export type EnumTrainingFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrainingFocus'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnershipStatus'
+ */
+export type EnumPartnershipStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnershipStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnershipStatus[]'
+ */
+export type ListEnumPartnershipStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnershipStatus[]'>
     
 
 
@@ -1238,6 +1865,10 @@ export type GlobalOmitConfig = {
   service?: Prisma.ServiceOmit
   contactSubmission?: Prisma.ContactSubmissionOmit
   event?: Prisma.EventOmit
+  investmentApplication?: Prisma.InvestmentApplicationOmit
+  referenceCounter?: Prisma.ReferenceCounterOmit
+  donation?: Prisma.DonationOmit
+  partnershipEnquiry?: Prisma.PartnershipEnquiryOmit
 }
 
 /* Types for Logging */

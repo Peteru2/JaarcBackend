@@ -55,7 +55,11 @@ export const ModelName = {
   Post: 'Post',
   Service: 'Service',
   ContactSubmission: 'ContactSubmission',
-  Event: 'Event'
+  Event: 'Event',
+  InvestmentApplication: 'InvestmentApplication',
+  ReferenceCounter: 'ReferenceCounter',
+  Donation: 'Donation',
+  PartnershipEnquiry: 'PartnershipEnquiry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -79,6 +83,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   name: 'name',
+  role: 'role',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -160,6 +165,122 @@ export const EventScalarFieldEnum = {
 } as const
 
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+export const InvestmentApplicationScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  fullName: 'fullName',
+  dateOfBirth: 'dateOfBirth',
+  address: 'address',
+  phone: 'phone',
+  email: 'email',
+  occupation: 'occupation',
+  nationality: 'nationality',
+  stateOfResidence: 'stateOfResidence',
+  identificationType: 'identificationType',
+  amount: 'amount',
+  amountInWords: 'amountInWords',
+  returnFrequency: 'returnFrequency',
+  durationMonths: 'durationMonths',
+  withdrawalAcknowledged: 'withdrawalAcknowledged',
+  purposes: 'purposes',
+  purposeOther: 'purposeOther',
+  fundSources: 'fundSources',
+  fundSourceOther: 'fundSourceOther',
+  fundsLawfulConfirmed: 'fundsLawfulConfirmed',
+  paymentMethod: 'paymentMethod',
+  paymentMethodOther: 'paymentMethodOther',
+  investorCategory: 'investorCategory',
+  investorCategoryOther: 'investorCategoryOther',
+  registeredName: 'registeredName',
+  rcNumber: 'rcNumber',
+  authorizedRepresentative: 'authorizedRepresentative',
+  representativePosition: 'representativePosition',
+  signatureName: 'signatureName',
+  declaredAt: 'declaredAt',
+  status: 'status',
+  amountApproved: 'amountApproved',
+  approvedPlan: 'approvedPlan',
+  approvedTermMonths: 'approvedTermMonths',
+  approvedReturnRate: 'approvedReturnRate',
+  kycCompleted: 'kycCompleted',
+  agreementExecuted: 'agreementExecuted',
+  paymentConfirmed: 'paymentConfirmed',
+  adminNotes: 'adminNotes',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvestmentApplicationScalarFieldEnum = (typeof InvestmentApplicationScalarFieldEnum)[keyof typeof InvestmentApplicationScalarFieldEnum]
+
+
+export const ReferenceCounterScalarFieldEnum = {
+  key: 'key',
+  value: 'value'
+} as const
+
+export type ReferenceCounterScalarFieldEnum = (typeof ReferenceCounterScalarFieldEnum)[keyof typeof ReferenceCounterScalarFieldEnum]
+
+
+export const DonationScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  donorName: 'donorName',
+  email: 'email',
+  phone: 'phone',
+  amount: 'amount',
+  purpose: 'purpose',
+  purposeOther: 'purposeOther',
+  candidateCount: 'candidateCount',
+  senderAccountName: 'senderAccountName',
+  transferDate: 'transferDate',
+  message: 'message',
+  showOnDonorWall: 'showOnDonorWall',
+  paymentReference: 'paymentReference',
+  paystackTransactionId: 'paystackTransactionId',
+  paymentChannel: 'paymentChannel',
+  paidAt: 'paidAt',
+  status: 'status',
+  amountReceived: 'amountReceived',
+  adminNotes: 'adminNotes',
+  verifiedById: 'verifiedById',
+  verifiedAt: 'verifiedAt',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DonationScalarFieldEnum = (typeof DonationScalarFieldEnum)[keyof typeof DonationScalarFieldEnum]
+
+
+export const PartnershipEnquiryScalarFieldEnum = {
+  id: 'id',
+  referenceNumber: 'referenceNumber',
+  organisationName: 'organisationName',
+  organisationType: 'organisationType',
+  organisationTypeOther: 'organisationTypeOther',
+  contactPerson: 'contactPerson',
+  contactRole: 'contactRole',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
+  supportTypes: 'supportTypes',
+  supportTypeOther: 'supportTypeOther',
+  studentsToTrain: 'studentsToTrain',
+  trainingFocus: 'trainingFocus',
+  message: 'message',
+  status: 'status',
+  adminNotes: 'adminNotes',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnershipEnquiryScalarFieldEnum = (typeof PartnershipEnquiryScalarFieldEnum)[keyof typeof PartnershipEnquiryScalarFieldEnum]
 
 
 export const SortOrder = {

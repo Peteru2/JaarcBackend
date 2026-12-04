@@ -17,6 +17,15 @@ export const PostStatus = {
 export type PostStatus = (typeof PostStatus)[keyof typeof PostStatus]
 
 
+export const Role = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  FINANCE: 'FINANCE',
+  EDITOR: 'EDITOR'
+} as const
+
+export type Role = (typeof Role)[keyof typeof Role]
+
+
 export const EventLocationType = {
   PHYSICAL: 'PHYSICAL',
   VIRTUAL: 'VIRTUAL'
@@ -31,3 +40,148 @@ export const EventStatus = {
 } as const
 
 export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
+
+
+export const InvestmentStatus = {
+  RECEIVED: 'RECEIVED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  KYC_COMPLETED: 'KYC_COMPLETED',
+  AGREEMENT_EXECUTED: 'AGREEMENT_EXECUTED',
+  PAYMENT_CONFIRMED: 'PAYMENT_CONFIRMED',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED'
+} as const
+
+export type InvestmentStatus = (typeof InvestmentStatus)[keyof typeof InvestmentStatus]
+
+
+export const ReturnFrequency = {
+  MONTHLY: 'MONTHLY',
+  QUARTERLY: 'QUARTERLY',
+  BI_ANNUALLY: 'BI_ANNUALLY',
+  ANNUALLY: 'ANNUALLY'
+} as const
+
+export type ReturnFrequency = (typeof ReturnFrequency)[keyof typeof ReturnFrequency]
+
+
+export const IdentificationType = {
+  INTERNATIONAL_PASSPORT: 'INTERNATIONAL_PASSPORT',
+  NIN: 'NIN',
+  DRIVERS_LICENCE: 'DRIVERS_LICENCE',
+  VOTERS_CARD: 'VOTERS_CARD',
+  CORPORATE_DOCUMENTS: 'CORPORATE_DOCUMENTS'
+} as const
+
+export type IdentificationType = (typeof IdentificationType)[keyof typeof IdentificationType]
+
+
+export const InvestmentPurpose = {
+  FIXED_RETURN: 'FIXED_RETURN',
+  EDUCATIONAL_INFRASTRUCTURE: 'EDUCATIONAL_INFRASTRUCTURE',
+  DIGITAL_EDUCATION: 'DIGITAL_EDUCATION',
+  TECHNOLOGY_DEVELOPMENT: 'TECHNOLOGY_DEVELOPMENT',
+  FACILITY_EXPANSION: 'FACILITY_EXPANSION',
+  OTHER: 'OTHER'
+} as const
+
+export type InvestmentPurpose = (typeof InvestmentPurpose)[keyof typeof InvestmentPurpose]
+
+
+export const FundSource = {
+  PERSONAL_SAVINGS: 'PERSONAL_SAVINGS',
+  BUSINESS_INCOME: 'BUSINESS_INCOME',
+  INVESTMENT_PROCEEDS: 'INVESTMENT_PROCEEDS',
+  SALARY: 'SALARY',
+  CORPORATE_FUNDS: 'CORPORATE_FUNDS',
+  OTHER: 'OTHER'
+} as const
+
+export type FundSource = (typeof FundSource)[keyof typeof FundSource]
+
+
+export const PaymentMethod = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  OTHER: 'OTHER'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const InvestorCategory = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  BUSINESS: 'BUSINESS',
+  INSTITUTION: 'INSTITUTION',
+  PARTNERSHIP: 'PARTNERSHIP',
+  OTHER: 'OTHER'
+} as const
+
+export type InvestorCategory = (typeof InvestorCategory)[keyof typeof InvestorCategory]
+
+
+export const DonationStatus = {
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  CONFIRMED: 'CONFIRMED',
+  NOT_FOUND: 'NOT_FOUND',
+  FAILED: 'FAILED'
+} as const
+
+export type DonationStatus = (typeof DonationStatus)[keyof typeof DonationStatus]
+
+
+export const DonationPurpose = {
+  GENERAL: 'GENERAL',
+  CANDIDATE_SPONSORSHIP: 'CANDIDATE_SPONSORSHIP',
+  STUDENT_EXAM_FEE: 'STUDENT_EXAM_FEE',
+  WORKSTATION: 'WORKSTATION',
+  INTERNET: 'INTERNET',
+  SOLAR_POWER: 'SOLAR_POWER',
+  TRAINING_COHORT: 'TRAINING_COHORT',
+  OTHER: 'OTHER'
+} as const
+
+export type DonationPurpose = (typeof DonationPurpose)[keyof typeof DonationPurpose]
+
+
+export const PartnerOrganisationType = {
+  COMPANY: 'COMPANY',
+  NGO: 'NGO',
+  GOVERNMENT: 'GOVERNMENT',
+  EDUCATIONAL_INSTITUTION: 'EDUCATIONAL_INSTITUTION',
+  RELIGIOUS_ORGANISATION: 'RELIGIOUS_ORGANISATION',
+  INDIVIDUAL: 'INDIVIDUAL',
+  OTHER: 'OTHER'
+} as const
+
+export type PartnerOrganisationType = (typeof PartnerOrganisationType)[keyof typeof PartnerOrganisationType]
+
+
+export const PartnershipSupportType = {
+  EQUIPMENT: 'EQUIPMENT',
+  FACILITY_USE: 'FACILITY_USE',
+  SPONSORSHIP: 'SPONSORSHIP',
+  TRAINING_COLLABORATION: 'TRAINING_COLLABORATION',
+  CSR: 'CSR',
+  OTHER: 'OTHER'
+} as const
+
+export type PartnershipSupportType = (typeof PartnershipSupportType)[keyof typeof PartnershipSupportType]
+
+
+export const PartnershipStatus = {
+  NEW: 'NEW',
+  IN_DISCUSSION: 'IN_DISCUSSION',
+  AGREED: 'AGREED',
+  DECLINED: 'DECLINED'
+} as const
+
+export type PartnershipStatus = (typeof PartnershipStatus)[keyof typeof PartnershipStatus]
+
+
+export const TrainingFocus = {
+  ICT_CBT_EXAMS: 'ICT_CBT_EXAMS',
+  TECH_SKILLS: 'TECH_SKILLS'
+} as const
+
+export type TrainingFocus = (typeof TrainingFocus)[keyof typeof TrainingFocus]

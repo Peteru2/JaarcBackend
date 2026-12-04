@@ -60,7 +60,7 @@ const login = async (
   const token = signToken({ sub: user.id, email: user.email });
 
   return {
-    user: { id: user.id, email: user.email, name: user.name },
+    user: { id: user.id, email: user.email, name: user.name, role: user.role },
     token,
     expiresIn: env.JWT_EXPIRES_IN,
   };
@@ -75,7 +75,7 @@ const getCurrentUser = async (
     throw ApiError.unauthorized(Messages.INVALID_TOKEN);
   }
 
-  return { id: user.id, email: user.email, name: user.name };
+  return { id: user.id, email: user.email, name: user.name, role: user.role };
 };
 
 export const authService = {

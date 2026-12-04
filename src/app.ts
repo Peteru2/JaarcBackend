@@ -8,6 +8,7 @@ import { logger } from './utils/logger';
 import { globalLimiter } from './middleware/rateLimit.middleware';
 import { notFoundHandler } from './middleware/notFound.middleware';
 import { errorHandler } from './middleware/error.middleware';
+import { captureRawBody } from './utils/rawBody';
 
 
 import { apiRouter } from './routes';
@@ -20,8 +21,8 @@ export const createApp = (): Application => {
 
   app.use(helmet());
   app.use(cors(corsOptions));
-
-  app.use(express.json({ limit: '1mb' }));
+  
+  app.use(express.json({ limit: '1mb', verify: captureRawBody }));
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
   app.use(

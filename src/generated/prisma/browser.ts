@@ -42,3 +42,23 @@ export type ContactSubmission = Prisma.ContactSubmissionModel
  * 
  */
 export type Event = Prisma.EventModel
+/**
+ * Model InvestmentApplication
+ * 
+ */
+export type InvestmentApplication = Prisma.InvestmentApplicationModel
+/**
+ * Model ReferenceCounter
+ * 
+ */
+export type ReferenceCounter = Prisma.ReferenceCounterModel
+/**
+ * Model Donation
+ * 
+ */
+export type Donation = Prisma.DonationModel
+/**
+ * Model PartnershipEnquiry
+ * 
+ */
+export type PartnershipEnquiry = Prisma.PartnershipEnquiryModel

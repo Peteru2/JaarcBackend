@@ -12,13 +12,23 @@ enum PostStatus {
   PUBLISHED
 }
 
+enum Role {
+  SUPER_ADMIN
+  FINANCE
+  EDITOR
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   password  String
   name      String
+  role      Role     @default(EDITOR)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  decidedInvestments InvestmentApplication[]
+  verifiedDonations Donation[]
 
   @@map("users")
 }
@@ -111,4 +121,255 @@ model Event {
 
   @@index([status, startDate])
   @@map("events")
+}
+
+enum InvestmentStatus {
+  RECEIVED
+  UNDER_REVIEW
+  KYC_COMPLETED
+  AGREEMENT_EXECUTED
+  PAYMENT_CONFIRMED
+  APPROVED
+  DECLINED
+}
+
+enum ReturnFrequency {
+  MONTHLY
+  QUARTERLY
+  BI_ANNUALLY
+  ANNUALLY
+}
+
+enum IdentificationType {
+  INTERNATIONAL_PASSPORT
+  NIN
+  DRIVERS_LICENCE
+  VOTERS_CARD
+  CORPORATE_DOCUMENTS
+}
+
+enum InvestmentPurpose {
+  FIXED_RETURN
+  EDUCATIONAL_INFRASTRUCTURE
+  DIGITAL_EDUCATION
+  TECHNOLOGY_DEVELOPMENT
+  FACILITY_EXPANSION
+  OTHER
+}
+
+enum FundSource {
+  PERSONAL_SAVINGS
+  BUSINESS_INCOME
+  INVESTMENT_PROCEEDS
+  SALARY
+  CORPORATE_FUNDS
+  OTHER
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  OTHER
+}
+
+enum InvestorCategory {
+  INDIVIDUAL
+  BUSINESS
+  INSTITUTION
+  PARTNERSHIP
+  OTHER
+}
+
+model InvestmentApplication {
+  id              String @id @default(cuid())
+  referenceNumber String @unique
+
+  // 1. Investor information
+  fullName           String
+  dateOfBirth        DateTime           @db.Date // date of incorporation for organisations
+  address            String
+  phone              String
+  email              String
+  occupation         String
+  nationality        String
+  stateOfResidence   String
+  identificationType IdentificationType
+
+  // 2. Investment information
+  amount                 Decimal         @db.Decimal(15, 2)
+  amountInWords          String
+  returnFrequency        ReturnFrequency
+  durationMonths         Int
+  withdrawalAcknowledged Boolean
+
+  // 3. Purpose
+  purposes     InvestmentPurpose[]
+  purposeOther String?
+
+  // 4. Source of funds
+  fundSources          FundSource[]
+  fundSourceOther      String?
+  fundsLawfulConfirmed Boolean
+
+  // 5. Payment preference (bank details are collected later, offline)
+  paymentMethod      PaymentMethod
+  paymentMethodOther String?
+
+  // 6. Investor category
+  investorCategory         InvestorCategory
+  investorCategoryOther    String?
+  registeredName           String?
+  rcNumber                 String?
+  authorizedRepresentative String?
+  representativePosition   String?
+
+  // 7. Declaration
+  signatureName String
+  declaredAt    DateTime @default(now())
+
+  // Official use (admin only)
+  status             InvestmentStatus @default(RECEIVED)
+  amountApproved     Decimal?         @db.Decimal(15, 2)
+  approvedPlan       ReturnFrequency?
+  approvedTermMonths Int?
+  approvedReturnRate Decimal?         @db.Decimal(5, 2)
+  kycCompleted       Boolean          @default(false)
+  agreementExecuted  Boolean          @default(false)
+  paymentConfirmed   Boolean          @default(false)
+  adminNotes         String?
+  decidedById        String?
+  decidedBy          User?            @relation(fields: [decidedById], references: [id], onDelete: SetNull)
+  decidedAt          DateTime?
+
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("investment_applications")
+}
+
+model ReferenceCounter {
+  key   String @id
+  value Int    @default(0)
+
+  @@map("reference_counters")
+}
+enum DonationStatus {
+  PENDING_PAYMENT
+  PENDING_VERIFICATION
+  CONFIRMED
+  NOT_FOUND
+  FAILED
+}
+
+enum DonationPurpose {
+  GENERAL
+  CANDIDATE_SPONSORSHIP
+  STUDENT_EXAM_FEE
+  WORKSTATION
+  INTERNET
+  SOLAR_POWER
+  TRAINING_COHORT
+  OTHER
+}
+
+model Donation {
+  id              String          @id @default(cuid())
+  referenceNumber String          @unique
+  donorName       String
+  email           String
+  phone           String?
+  amount          Decimal         @db.Decimal(15, 2)
+  purpose         DonationPurpose
+  purposeOther    String?
+  candidateCount  Int?
+
+  // Bank-transfer matching (not used by the Paystack flow)
+  senderAccountName String?
+  transferDate      DateTime? @db.Date
+
+  message         String?
+  showOnDonorWall Boolean @default(false)
+
+  // Paystack
+  paymentReference      String?   @unique
+  paystackTransactionId String?
+  paymentChannel        String?
+  paidAt                DateTime?
+
+  // Official use (admin only)
+  status         DonationStatus @default(PENDING_VERIFICATION)
+  amountReceived Decimal?       @db.Decimal(15, 2)
+  adminNotes     String?
+  verifiedById   String?
+  verifiedBy     User?          @relation(fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt     DateTime?
+
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("donations")
+}
+
+enum PartnerOrganisationType {
+  COMPANY
+  NGO
+  GOVERNMENT
+  EDUCATIONAL_INSTITUTION
+  RELIGIOUS_ORGANISATION
+  INDIVIDUAL
+  OTHER
+}
+
+enum PartnershipSupportType {
+  EQUIPMENT
+  FACILITY_USE
+  SPONSORSHIP
+  TRAINING_COLLABORATION
+  CSR
+  OTHER
+}
+
+enum PartnershipStatus {
+  NEW
+  IN_DISCUSSION
+  AGREED
+  DECLINED
+}
+enum TrainingFocus {
+  ICT_CBT_EXAMS
+  TECH_SKILLS
+}
+
+model PartnershipEnquiry {
+  id                    String                   @id @default(cuid())
+  referenceNumber       String                   @unique
+  organisationName      String
+  organisationType      PartnerOrganisationType
+  organisationTypeOther String?
+  contactPerson         String
+  contactRole           String?
+  email                 String
+  phone                 String
+  website               String?
+  supportTypes          PartnershipSupportType[]
+  supportTypeOther      String?
+  studentsToTrain  Int?
+  trainingFocus    TrainingFocus[]
+  message               String
+
+  status     PartnershipStatus @default(NEW)
+  adminNotes String?
+
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("partnership_enquiries")
 }

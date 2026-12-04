@@ -33,3 +33,27 @@ export const contactLimiter = buildLimiter(
   5,
   'Too many enquiries submitted. Please try again later.'
 );
+
+export const investmentLimiter = buildLimiter(
+  60 * 60 * 1000,
+  3,
+  'Too many applications submitted. Please try again later.'
+);
+
+export const partnershipLimiter = buildLimiter(
+  60 * 60 * 1000,
+  5,
+  'Too many enquiries submitted. Please try again later.'
+);
+
+export const donationCheckoutLimiter = buildLimiter(
+  15 * 60 * 1000,
+  10,
+  'Too many donation attempts. Please try again in a few minutes.'
+);
+
+export const donationStatusLimiter = buildLimiter(
+  5 * 60 * 1000,
+  60,
+  'Too many requests. Please slow down.'
+);

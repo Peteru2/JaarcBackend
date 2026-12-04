@@ -34,6 +34,15 @@ const envSchema = z.object({
   ADMIN_EMAIL: z.string().email(),
   ADMIN_PASSWORD: z.string().min(8),
   ADMIN_NAME: z.string().min(1),
+  ADMIN_APP_URL: z.string().url().optional(),
+    SITE_URL: z.string().url(),
+  PAYSTACK_SECRET_KEY: z
+    .string()
+    .refine(
+      (value) => value.startsWith('sk_test_') || value.startsWith('sk_live_'),
+      'PAYSTACK_SECRET_KEY must start with sk_test_ or sk_live_'
+    ),
+  TURNSTILE_SECRET_KEY: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);
