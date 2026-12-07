@@ -26,6 +26,23 @@ export const Role = {
 export type Role = (typeof Role)[keyof typeof Role]
 
 
+export const UserStatus = {
+  INVITED: 'INVITED',
+  ACTIVE: 'ACTIVE',
+  DISABLED: 'DISABLED'
+} as const
+
+export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]
+
+
+export const UserTokenType = {
+  INVITE: 'INVITE',
+  PASSWORD_RESET: 'PASSWORD_RESET'
+} as const
+
+export type UserTokenType = (typeof UserTokenType)[keyof typeof UserTokenType]
+
+
 export const EventLocationType = {
   PHYSICAL: 'PHYSICAL',
   VIRTUAL: 'VIRTUAL'

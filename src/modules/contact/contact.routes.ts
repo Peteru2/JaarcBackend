@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { validate } from '../../middleware/validate.middleware';
 import { authenticate } from '../../middleware/auth.middleware';
+import { authorize } from '../../middleware/authorize.middleware';
 import { contactLimiter } from '../../middleware/rateLimit.middleware';
 import {
   createContactSubmissionSchema,
@@ -39,6 +40,7 @@ adminContactRouter.patch(
 );
 adminContactRouter.delete(
   '/:id',
+  authorize('SUPER_ADMIN'),
   validate({ params: idParamSchema }),
   contactController.remove
 );

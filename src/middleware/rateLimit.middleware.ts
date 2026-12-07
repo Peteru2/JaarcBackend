@@ -24,8 +24,20 @@ export const globalLimiter = buildLimiter(
 
 export const authLimiter = buildLimiter(
   15 * 60 * 1000,
-  5,
+  20,
   'Too many login attempts. Please try again in 15 minutes.'
+);
+
+export const accountLimiter = buildLimiter(
+  15 * 60 * 1000,
+  20,
+  'Too many attempts. Please try again later.'
+);
+
+export const forgotPasswordLimiter = buildLimiter(
+  60 * 60 * 1000,
+  5,
+  'Too many reset requests. Please try again later.'
 );
 
 export const contactLimiter = buildLimiter(
